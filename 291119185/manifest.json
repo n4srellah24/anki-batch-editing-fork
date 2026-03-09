@@ -1,13 +1,13 @@
 {
-    "name": "Batch Editing",
+    "name": "Batch Editing (Multi-Image Support)",
     "package": "291119185",
     "ankiweb_id": "291119185",
     "author": "Glutanimate",
-    "version": "v0.4.0",
-    "homepage": "https://github.com/glutanimate/batch-editing",
+    "version": "v0.4.1",
+    "homepage": "https://github.com/n4srellah24/batch-editing-multi-image-support",
     "conflicts": [
         "batch_editing"
     ],
-    "mod": 1698279252,
+    "mod": 1773078762,
     "min_point_version": 49
 }

@@ -30,6 +30,7 @@
 # Any modifications to this file must keep this entire header intact.
 
 import os
+import re
 import tempfile
 from typing import TYPE_CHECKING, Optional, Sequence, cast, List
 
@@ -216,7 +217,13 @@ class BatchEditDialog(QDialog):
             "",   # start directory (empty = last used)
             key,
         )
-        return paths  # empty list if user cancelled
+        return sorted(paths, key=self._natural_path_key)  # empty list if user cancelled
+
+    @staticmethod
+    def _natural_path_key(path: str):
+        """Sort by filename using natural ascending order (img2 before img10)."""
+        filename = os.path.basename(path)
+        return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", filename)]
 
     def get_clipboard(self) -> Optional[str]:
         if (
